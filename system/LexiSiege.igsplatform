@@ -1,0 +1,1039 @@
+{
+  "platform": {
+    "name": "LexiSiege",
+    "description": "Jeu d adresse et de rapidite (Solo Boss, 1vs1 Chateaux, Mode Vocal) sur Ingescape et Whiteboard",
+    "version": "1.0.0",
+    "agents": [
+      {
+        "definition": {
+          "name": "Player1",
+          "package": "lexisiege::input",
+          "class": "TypingClient",
+          "version": "1.0.0",
+          "description": "Agent de capture clavier joueur (P1 / P2)",
+          "inputs": [
+            {
+              "name": "target_word",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "game_state",
+              "type": "STRING",
+              "value": "IDLE"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "typed_word",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "keystroke_error",
+              "type": "IMPULSION"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "player_id",
+              "type": "STRING",
+              "value": "P1"
+            },
+            {
+              "name": "player_name",
+              "type": "STRING",
+              "value": "Joueur 1"
+            }
+          ],
+          "services": []
+        },
+        "mappings": [
+          {
+            "fromInput": "target_word",
+            "toAgent": "GameEngine",
+            "toOutput": "current_word_p1"
+          },
+          {
+            "fromInput": "game_state",
+            "toAgent": "GameEngine",
+            "toOutput": "game_state"
+          }
+        ],
+        "view": {
+          "positionX": 60,
+          "positionY": 80,
+          "isCollapsed": false
+        }
+      },
+      {
+        "definition": {
+          "name": "Player2",
+          "package": "lexisiege::input",
+          "class": "TypingClient",
+          "version": "1.0.0",
+          "description": "Agent de capture clavier joueur (P1 / P2)",
+          "inputs": [
+            {
+              "name": "target_word",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "game_state",
+              "type": "STRING",
+              "value": "IDLE"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "typed_word",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "keystroke_error",
+              "type": "IMPULSION"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "player_id",
+              "type": "STRING",
+              "value": "P1"
+            },
+            {
+              "name": "player_name",
+              "type": "STRING",
+              "value": "Joueur 1"
+            }
+          ],
+          "services": []
+        },
+        "mappings": [
+          {
+            "fromInput": "target_word",
+            "toAgent": "GameEngine",
+            "toOutput": "current_word_p2"
+          },
+          {
+            "fromInput": "game_state",
+            "toAgent": "GameEngine",
+            "toOutput": "game_state"
+          }
+        ],
+        "view": {
+          "positionX": 60,
+          "positionY": 280,
+          "isCollapsed": false
+        }
+      },
+      {
+        "definition": {
+          "name": "VoiceRecognizer",
+          "package": "lexisiege::audio",
+          "class": "VoiceRecognizer",
+          "version": "1.0.0",
+          "description": "Agent optionnel de reconnaissance vocale pour le Mode Vocal",
+          "inputs": [
+            {
+              "name": "target_word",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "game_state",
+              "type": "STRING",
+              "value": "IDLE"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "recognized_word",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "speech_confidence",
+              "type": "DOUBLE",
+              "value": 0.0
+            },
+            {
+              "name": "speech_latency_ms",
+              "type": "INTEGER",
+              "value": 0
+            }
+          ],
+          "attributes": [
+            {
+              "name": "language",
+              "type": "STRING",
+              "value": "fr-FR"
+            },
+            {
+              "name": "mock_mode",
+              "type": "BOOL",
+              "value": false
+            }
+          ],
+          "services": []
+        },
+        "mappings": [
+          {
+            "fromInput": "target_word",
+            "toAgent": "GameEngine",
+            "toOutput": "current_word_p1"
+          },
+          {
+            "fromInput": "game_state",
+            "toAgent": "GameEngine",
+            "toOutput": "game_state"
+          }
+        ],
+        "view": {
+          "positionX": 60,
+          "positionY": 480,
+          "isCollapsed": false
+        }
+      },
+      {
+        "definition": {
+          "name": "WordBank",
+          "package": "lexisiege::data",
+          "class": "WordBank",
+          "version": "1.0.0",
+          "description": "Dictionnaire et generateur de mots adaptatifs sans repetition",
+          "inputs": [
+            {
+              "name": "difficulty",
+              "type": "STRING",
+              "value": "medium"
+            },
+            {
+              "name": "next_word_trigger",
+              "type": "IMPULSION"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "next_word",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "word_weight",
+              "type": "INTEGER",
+              "value": 1
+            }
+          ],
+          "attributes": [
+            {
+              "name": "language",
+              "type": "STRING",
+              "value": "fr"
+            }
+          ],
+          "services": [
+            {
+              "name": "request_word",
+              "arguments": [
+                {
+                  "name": "player_id",
+                  "type": "STRING"
+                },
+                {
+                  "name": "difficulty",
+                  "type": "STRING"
+                }
+              ],
+              "replies": [
+                {
+                  "name": "word_assigned",
+                  "arguments": [
+                    {
+                      "name": "player_id",
+                      "type": "STRING"
+                    },
+                    {
+                      "name": "word",
+                      "type": "STRING"
+                    },
+                    {
+                      "name": "weight",
+                      "type": "INTEGER"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "mappings": [],
+        "view": {
+          "positionX": 420,
+          "positionY": 60,
+          "isCollapsed": false
+        }
+      },
+      {
+        "definition": {
+          "name": "GameEngine",
+          "package": "lexisiege::core",
+          "class": "GameEngine",
+          "version": "1.0.0",
+          "description": "Orchestrateur central des modes Solo Boss, 1vs1 Chateaux et Vocal",
+          "inputs": [
+            {
+              "name": "mode_command",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "p1_word_attempt",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "p2_word_attempt",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "vocal_word_recognized",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "chat_feedback",
+              "type": "STRING",
+              "value": ""
+            }
+          ],
+          "outputs": [
+            {
+              "name": "game_state",
+              "type": "STRING",
+              "value": "IDLE"
+            },
+            {
+              "name": "current_word_p1",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "current_word_p2",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "hud_snapshot_json",
+              "type": "STRING",
+              "value": "{}"
+            },
+            {
+              "name": "wb_title",
+              "type": "STRING",
+              "value": "LexiSiege Arena"
+            },
+            {
+              "name": "wb_bg_color",
+              "type": "STRING",
+              "value": "#111827"
+            },
+            {
+              "name": "wb_chat_msg",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "wb_clear",
+              "type": "IMPULSION"
+            },
+            {
+              "name": "wb_labels_visible",
+              "type": "BOOL",
+              "value": false
+            }
+          ],
+          "attributes": [
+            {
+              "name": "difficulty",
+              "type": "STRING",
+              "value": "medium"
+            },
+            {
+              "name": "combo_threshold",
+              "type": "INTEGER",
+              "value": 5
+            },
+            {
+              "name": "base_damage",
+              "type": "INTEGER",
+              "value": 15
+            }
+          ],
+          "services": [
+            {
+              "name": "start_game",
+              "arguments": [
+                {
+                  "name": "mode",
+                  "type": "STRING"
+                },
+                {
+                  "name": "difficulty",
+                  "type": "STRING"
+                }
+              ]
+            },
+            {
+              "name": "stop_game",
+              "arguments": []
+            },
+            {
+              "name": "submit_word",
+              "arguments": [
+                {
+                  "name": "player_id",
+                  "type": "STRING"
+                },
+                {
+                  "name": "typed_word",
+                  "type": "STRING"
+                },
+                {
+                  "name": "elapsed_ms",
+                  "type": "INTEGER"
+                }
+              ]
+            }
+          ]
+        },
+        "mappings": [
+          {
+            "fromInput": "p1_word_attempt",
+            "toAgent": "Player1",
+            "toOutput": "typed_word"
+          },
+          {
+            "fromInput": "p2_word_attempt",
+            "toAgent": "Player2",
+            "toOutput": "typed_word"
+          },
+          {
+            "fromInput": "vocal_word_recognized",
+            "toAgent": "VoiceRecognizer",
+            "toOutput": "recognized_word"
+          },
+          {
+            "fromInput": "chat_feedback",
+            "toAgent": "Whiteboard",
+            "toOutput": "lastChatMessage"
+          }
+        ],
+        "view": {
+          "positionX": 420,
+          "positionY": 280,
+          "isCollapsed": false
+        }
+      },
+      {
+        "definition": {
+          "name": "WhiteboardRenderer",
+          "package": "lexisiege::ui",
+          "class": "WhiteboardRenderer",
+          "version": "1.0.0",
+          "description": "Moteur de rendu graphique incremental pour Whiteboard Ingescape",
+          "inputs": [
+            {
+              "name": "hud_snapshot_json",
+              "type": "STRING",
+              "value": "{}"
+            },
+            {
+              "name": "wb_width",
+              "type": "INTEGER",
+              "value": 800
+            },
+            {
+              "name": "wb_height",
+              "type": "INTEGER",
+              "value": 600
+            },
+            {
+              "name": "wb_last_action",
+              "type": "STRING",
+              "value": ""
+            },
+            {
+              "name": "wb_ui_error",
+              "type": "STRING",
+              "value": ""
+            }
+          ],
+          "outputs": [
+            {
+              "name": "render_status",
+              "type": "STRING",
+              "value": "READY"
+            }
+          ],
+          "attributes": [],
+          "services": [
+            {
+              "name": "force_redraw",
+              "arguments": []
+            },
+            {
+              "name": "capture_victory_snapshot",
+              "arguments": []
+            }
+          ]
+        },
+        "mappings": [
+          {
+            "fromInput": "hud_snapshot_json",
+            "toAgent": "GameEngine",
+            "toOutput": "hud_snapshot_json"
+          },
+          {
+            "fromInput": "wb_width",
+            "toAgent": "Whiteboard",
+            "toOutput": "whiteboardWidth"
+          },
+          {
+            "fromInput": "wb_height",
+            "toAgent": "Whiteboard",
+            "toOutput": "whiteboardHeight"
+          },
+          {
+            "fromInput": "wb_last_action",
+            "toAgent": "Whiteboard",
+            "toOutput": "lastAction"
+          },
+          {
+            "fromInput": "wb_ui_error",
+            "toAgent": "Whiteboard",
+            "toOutput": "ui_error"
+          }
+        ],
+        "view": {
+          "positionX": 800,
+          "positionY": 120,
+          "isCollapsed": false
+        }
+      },
+      {
+        "definition": {
+          "name": "Whiteboard",
+          "class": "Whiteboard",
+          "inputs": [
+            {
+              "name": "title",
+              "type": "STRING"
+            },
+            {
+              "name": "backgroundColor",
+              "type": "STRING"
+            },
+            {
+              "name": "labelsVisible",
+              "type": "BOOL"
+            },
+            {
+              "name": "chatMessage",
+              "type": "STRING"
+            },
+            {
+              "name": "clear",
+              "type": "IMPULSION"
+            },
+            {
+              "name": "ui_command",
+              "type": "STRING"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "windowWidth",
+              "type": "INTEGER"
+            },
+            {
+              "name": "windowHeight",
+              "type": "INTEGER"
+            },
+            {
+              "name": "whiteboardWidth",
+              "type": "INTEGER"
+            },
+            {
+              "name": "whiteboardHeight",
+              "type": "INTEGER"
+            },
+            {
+              "name": "lastChatMessage",
+              "type": "STRING"
+            },
+            {
+              "name": "lastAction",
+              "type": "STRING"
+            },
+            {
+              "name": "click",
+              "type": "STRING"
+            },
+            {
+              "name": "ui_error",
+              "type": "STRING"
+            }
+          ],
+          "attributes": [],
+          "services": [
+            {
+              "name": "setTitle",
+              "arguments": [
+                {
+                  "name": "title",
+                  "type": "STRING"
+                }
+              ],
+              "replies": []
+            },
+            {
+              "name": "setBackgroundColor",
+              "arguments": [
+                {
+                  "name": "color",
+                  "type": "STRING"
+                }
+              ],
+              "replies": []
+            },
+            {
+              "name": "getWindowSize",
+              "replies": [
+                {
+                  "name": "getWindowSizeResult",
+                  "arguments": [
+                    {
+                      "name": "width",
+                      "type": "INTEGER"
+                    },
+                    {
+                      "name": "height",
+                      "type": "INTEGER"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "getWhiteboardSize",
+              "replies": [
+                {
+                  "name": "getWhiteboardSizeResult",
+                  "arguments": [
+                    {
+                      "name": "width",
+                      "type": "INTEGER"
+                    },
+                    {
+                      "name": "height",
+                      "type": "INTEGER"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "chat",
+              "arguments": [
+                {
+                  "name": "message",
+                  "type": "STRING"
+                }
+              ],
+              "replies": []
+            },
+            {
+              "name": "chatAs",
+              "arguments": [
+                {
+                  "name": "name",
+                  "type": "STRING"
+                },
+                {
+                  "name": "message",
+                  "type": "STRING"
+                }
+              ],
+              "replies": []
+            },
+            {
+              "name": "snapshot",
+              "replies": [
+                {
+                  "name": "snapshotResult",
+                  "arguments": [
+                    {
+                      "name": "base64Png",
+                      "type": "DATA"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "clear",
+              "replies": []
+            },
+            {
+              "name": "showLabels",
+              "replies": []
+            },
+            {
+              "name": "hideLabels",
+              "replies": []
+            },
+            {
+              "name": "addShape",
+              "arguments": [
+                {
+                  "name": "type",
+                  "type": "STRING"
+                },
+                {
+                  "name": "x",
+                  "type": "DOUBLE"
+                },
+                {
+                  "name": "y",
+                  "type": "DOUBLE"
+                },
+                {
+                  "name": "width",
+                  "type": "DOUBLE"
+                },
+                {
+                  "name": "height",
+                  "type": "DOUBLE"
+                },
+                {
+                  "name": "fill",
+                  "type": "STRING"
+                },
+                {
+                  "name": "stroke",
+                  "type": "STRING"
+                },
+                {
+                  "name": "strokeWidth",
+                  "type": "DOUBLE"
+                }
+              ],
+              "replies": [
+                {
+                  "name": "elementCreated",
+                  "arguments": [
+                    {
+                      "name": "elementId",
+                      "type": "INTEGER"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "addText",
+              "arguments": [
+                {
+                  "name": "text",
+                  "type": "STRING"
+                },
+                {
+                  "name": "x",
+                  "type": "DOUBLE"
+                },
+                {
+                  "name": "y",
+                  "type": "DOUBLE"
+                },
+                {
+                  "name": "color",
+                  "type": "STRING"
+                }
+              ],
+              "replies": [
+                {
+                  "name": "elementCreated",
+                  "arguments": [
+                    {
+                      "name": "elementId",
+                      "type": "INTEGER"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "addImage",
+              "arguments": [
+                {
+                  "name": "base64",
+                  "type": "DATA"
+                },
+                {
+                  "name": "x",
+                  "type": "DOUBLE"
+                },
+                {
+                  "name": "y",
+                  "type": "DOUBLE"
+                },
+                {
+                  "name": "width",
+                  "type": "DOUBLE"
+                },
+                {
+                  "name": "height",
+                  "type": "DOUBLE"
+                }
+              ],
+              "replies": [
+                {
+                  "name": "elementCreated",
+                  "arguments": [
+                    {
+                      "name": "elementId",
+                      "type": "INTEGER"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "addImageFromUrl",
+              "arguments": [
+                {
+                  "name": "url",
+                  "type": "STRING"
+                },
+                {
+                  "name": "x",
+                  "type": "DOUBLE"
+                },
+                {
+                  "name": "y",
+                  "type": "DOUBLE"
+                }
+              ],
+              "replies": [
+                {
+                  "name": "elementCreated",
+                  "arguments": [
+                    {
+                      "name": "elementId",
+                      "type": "INTEGER"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "remove",
+              "arguments": [
+                {
+                  "name": "elementId",
+                  "type": "INTEGER"
+                }
+              ],
+              "replies": [
+                {
+                  "name": "actionResult",
+                  "arguments": [
+                    {
+                      "name": "succeeded",
+                      "type": "BOOL"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "translate",
+              "arguments": [
+                {
+                  "name": "elementId",
+                  "type": "INTEGER"
+                },
+                {
+                  "name": "dx",
+                  "type": "DOUBLE"
+                },
+                {
+                  "name": "dy",
+                  "type": "DOUBLE"
+                }
+              ],
+              "replies": [
+                {
+                  "name": "actionResult",
+                  "arguments": [
+                    {
+                      "name": "succeeded",
+                      "type": "BOOL"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "moveTo",
+              "arguments": [
+                {
+                  "name": "elementId",
+                  "type": "INTEGER"
+                },
+                {
+                  "name": "x",
+                  "type": "DOUBLE"
+                },
+                {
+                  "name": "y",
+                  "type": "DOUBLE"
+                }
+              ],
+              "replies": [
+                {
+                  "name": "actionResult",
+                  "arguments": [
+                    {
+                      "name": "succeeded",
+                      "type": "BOOL"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "setStringProperty",
+              "arguments": [
+                {
+                  "name": "elementId",
+                  "type": "INTEGER"
+                },
+                {
+                  "name": "property",
+                  "type": "STRING"
+                },
+                {
+                  "name": "value",
+                  "type": "STRING"
+                }
+              ],
+              "replies": [
+                {
+                  "name": "actionResult",
+                  "arguments": [
+                    {
+                      "name": "succeeded",
+                      "type": "BOOL"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "setDoubleProperty",
+              "arguments": [
+                {
+                  "name": "elementId",
+                  "type": "INTEGER"
+                },
+                {
+                  "name": "property",
+                  "type": "STRING"
+                },
+                {
+                  "name": "value",
+                  "type": "DOUBLE"
+                }
+              ],
+              "replies": [
+                {
+                  "name": "actionResult",
+                  "arguments": [
+                    {
+                      "name": "succeeded",
+                      "type": "BOOL"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "getElementIds",
+              "replies": [
+                {
+                  "name": "elementIds",
+                  "arguments": [
+                    {
+                      "name": "jsonArray",
+                      "type": "STRING"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "getElements",
+              "replies": [
+                {
+                  "name": "elements",
+                  "arguments": [
+                    {
+                      "name": "jsonArray",
+                      "type": "STRING"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "mappings": [
+          {
+            "fromInput": "title",
+            "toAgent": "GameEngine",
+            "toOutput": "wb_title"
+          },
+          {
+            "fromInput": "backgroundColor",
+            "toAgent": "GameEngine",
+            "toOutput": "wb_bg_color"
+          },
+          {
+            "fromInput": "chatMessage",
+            "toAgent": "GameEngine",
+            "toOutput": "wb_chat_msg"
+          },
+          {
+            "fromInput": "clear",
+            "toAgent": "GameEngine",
+            "toOutput": "wb_clear"
+          },
+          {
+            "fromInput": "labelsVisible",
+            "toAgent": "GameEngine",
+            "toOutput": "wb_labels_visible"
+          }
+        ],
+        "view": {
+          "positionX": 1160,
+          "positionY": 220,
+          "isCollapsed": false
+        }
+      }
+    ]
+  }
+}

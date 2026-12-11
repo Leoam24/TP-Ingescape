@@ -26,7 +26,7 @@ class WhiteboardRendererAgent:
 
     def __init__(self) -> None:
         self._diff = WhiteboardSceneDiff()
-        self._element_ids: Dict[str, str] = {}
+        self._element_ids: Dict[str, int] = {}
         self._pending: Dict[str, List[RenderCommand]] = {}
         self._last_snapshot: Dict[str, object] = {}
         self._wb_width = 800
@@ -60,14 +60,14 @@ class WhiteboardRendererAgent:
         igs.service_init("capture_victory_snapshot", self._svc_capture_snapshot, None)
 
         igs.service_init("elementCreated", self._svc_element_created, None)
-        igs.service_arg_add("elementCreated", "elementId", igs.STRING_T)
+        igs.service_arg_add("elementCreated", "elementId", igs.INTEGER_T)
 
         igs.service_init("getWhiteboardSizeResult", self._svc_wb_size_result, None)
         igs.service_arg_add("getWhiteboardSizeResult", "width", igs.INTEGER_T)
         igs.service_arg_add("getWhiteboardSizeResult", "height", igs.INTEGER_T)
 
         igs.service_init("snapshotResult", self._svc_snapshot_result, None)
-        igs.service_arg_add("snapshotResult", "base64Png", igs.STRING_T)
+        igs.service_arg_add("snapshotResult", "base64Png", igs.DATA_T)
 
         igs.service_init("actionResult", self._svc_action_result, None)
         igs.service_arg_add("actionResult", "succeeded", igs.BOOL_T)
@@ -158,7 +158,7 @@ class WhiteboardRendererAgent:
             return
 
         elem_id = self._element_ids.get(cmd.key)
-        if not elem_id:
+        if elem_id is None:
             # L'ID Whiteboard n'est pas encore revenu de elementCreated : mise en file
             self._pending.setdefault(cmd.key, []).append(cmd)
             return
@@ -174,7 +174,7 @@ class WhiteboardRendererAgent:
     ) -> None:
         if not arguments or not token:
             return
-        elem_id = str(arguments[0])
+        elem_id = int(arguments[0])
         self._element_ids[token] = elem_id
         queued = self._pending.pop(token, [])
         for cmd in queued:

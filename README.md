@@ -60,8 +60,9 @@ TP-Ingescape/
 │   ├── requirements.md                # Exigences traçables (REQ-FUNC-*, REQ-WB-*, REQ-SYS-*)
 │   └── specifications.md              # Spécifications minimales IOP/attributs/services
 ├── system/
-│   ├── LexiSiege.igssystem            # Modèle système Ingescape Circle v4 (agents & mappings)
-│   └── definitions/*.json             # Définitions JSON individuelles des agents
+│   ├── LexiSiege.igsplatform          # Plateforme Ingescape (ouvrable via Open a Circle v3 platform)
+│   ├── LexiSiege.igssystem            # Modèle système descriptif JSON
+│   └── definitions/*.json             # Définitions JSON individuelles des 7 agents (dont Whiteboard)
 ├── src/
 │   ├── common/                        # Configuration globale & helpers réseau Ingescape
 │   ├── game_engine/                   # Logique pure (logic.py) + agent Ingescape (agent.py)
@@ -70,8 +71,12 @@ TP-Ingescape/
 │   ├── whiteboard_renderer/           # Diff de scène (scene.py) + adaptateur Whiteboard (agent.py)
 │   └── voice_recognizer/              # Agent vocal optionnel (+ mode --mock)
 ├── scripts/
-│   ├── launch_platform.ps1            # Lanceur Windows (Whiteboard + agents)
-│   └── launch_platform.sh             # Lanceur Linux/macOS
+│   ├── launch_platform.ps1            # Lanceur Windows (Whiteboard + agents Python)
+│   ├── launch_platform.sh             # Lanceur Linux/macOS
+│   └── build_windows.ps1              # Recompile LexiSiege-win64/LexiSiege.exe (csc.exe)
+├── LexiSiege-win64/                   # Exécutable Windows autonome prêt à l'emploi (~3.3 Mo)
+│   └── LexiSiege.exe                  # Interface graphique + tous les agents Ingescape
+├── windows/src/                       # Sources C# (.NET Framework 4 + IngescapeCSharp.dll)
 └── tests/
     ├── traceability.md                # Matrice de traçabilité REQ <-> Tests
     ├── test_*.py                      # Tests unitaires hors-ligne (unittest)
@@ -82,7 +87,32 @@ TP-Ingescape/
 
 ## 4. Installation & Lancement
 
-### Prérequis
+### Option A — Exécutable Windows autonome *(recommandé, zéro installation)*
+
+1. Double-cliquez directement sur [`LexiSiege-win64/LexiSiege.exe`](LexiSiege-win64/LexiSiege.exe).
+2. L'application sélectionne par défaut **`Loopback Pseudo-Interface 1`** sur le port **`5670`** (fiable à 100 % en local même sur Wi-Fi public / pare-feu), démarre les 6 agents Ingescape et lance [`Whiteboard.exe`](Whiteboard-win64/Whiteboard-win64/Whiteboard.exe) sur la même interface.
+3. Dès l'ouverture, l'écran d'accueil et le message de bienvenue s'affichent dans **Whiteboard.exe**. Cliquez sur **Solo (Boss)**, **1vs1 (Châteaux)** ou **Vocal (Oral)** (ou tapez `!solo`, `!1v1`, `!vocal` dans le chat du Whiteboard).
+4. Pour voir tout le système dans **Ingescape Circle v4** :
+   - Cliquez sur le bouton **Circle v4** dans `LexiSiege.exe` (ou ouvrez `Ingescape Circle v4`).
+   - **Option rapide (voir le schéma complet directement)** : dans Circle v4, cliquez sur **`File → Open a Circle v3 platform`** et ouvrez [`system/LexiSiege.igsplatform`](system/LexiSiege.igsplatform) (tous les 7 agents et leurs liaisons s'affichent sur la vue).
+   - **Option temps réel (`CONNECT`)** : en haut à droite de Circle v4, passez le sélecteur réseau sur **`Loopback Pseudo-Interface 1 | 5670`** (au lieu de `Wi-Fi 2`) et **basculez le bouton `CONNECT` sur ON (orange)** ; ouvrez ensuite le bouton **`+`** (barre flottante à gauche) → **Running instances** pour glisser les agents actifs sur le canvas (puis `File → Save` pour sauvegarder votre `.igssystem` natif).
+   - *Jeu en réseau (2 PC)* : sur les deux PC, basculez le sélecteur réseau sur `Wi-Fi` / `Ethernet` (réseau Windows en profil *Privé*) et choisissez **Client J2 (LAN)** sur le 2e PC.
+   - *Recompilation depuis les sources C#* (via `csc.exe` intégré à Windows, aucun IDE requis) :
+     ```powershell
+     .\scripts\build_windows.ps1
+     ```
+
+### Rôle concret du Whiteboard et d'Ingescape Circle v4
+
+- **Whiteboard (`Whiteboard.exe`)** = l'**écran de jeu principal** :
+  - `WhiteboardRenderer` pilote ses services (`addShape`, `addText`, `setStringProperty`, `setDoubleProperty`, `moveTo`, `remove`, `setTitle`, `setBackgroundColor`, `hideLabels`, `chatAs`, `snapshot`) pour afficher le Boss, les Châteaux J1/J2, les barres de PV, le mot cible, le combo et le journal de combat.
+  - `GameEngine` observe `Whiteboard.lastChatMessage` pour exécuter les commandes tapées directement dans le chat (`!solo`, `!1v1`, `!vocal`, `!stop`).
+- **Ingescape Circle v4** = l'**outil de supervision, d'architecture et de test** :
+  - À la connexion sur la même interface/port (`5670`), Circle v4 découvre automatiquement tous les agents actifs de `LexiSiege.exe` et `Whiteboard.exe`, affiche les flux de données en direct, permet d'importer les définitions [`system/definitions/*.json`](system/definitions/GameEngine.json) et de sauvegarder le `.igssystem` complet du système pour le rendu de TP.
+
+### Option B — Version Python multiplateforme
+
+#### Prérequis
 - **Python 3.10+**
 - **Ingescape Circle v4** et **Whiteboard** (fourni dans [`Whiteboard-win64`](Whiteboard-win64/Whiteboard-win64/Whiteboard.exe))
 - Installation des dépendances Python :
@@ -90,7 +120,7 @@ TP-Ingescape/
   pip install -r requirements.txt
   ```
 
-### Lancement rapide
+#### Lancement rapide (Python)
 
 **Windows (PowerShell) :**
 ```powershell

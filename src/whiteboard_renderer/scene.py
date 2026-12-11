@@ -67,9 +67,9 @@ def build_scene_layout(
             {
                 "shape": "rectangle",
                 "x": 20.0,
-                "y": 16.0,
+                "y": 14.0,
                 "width": float(w - 40),
-                "height": 52.0,
+                "height": 44.0,
                 "fill": THEME["panel_bg"],
                 "stroke": THEME["panel_border"],
                 "strokeWidth": 2.0,
@@ -78,7 +78,7 @@ def build_scene_layout(
         SceneElementSpec(
             "banner_text",
             "text",
-            {"text": banner, "x": 36.0, "y": 30.0, "color": THEME["text_primary"]},
+            {"text": banner, "x": 32.0, "y": 24.0, "color": THEME["text_primary"]},
         ),
     ]
 
@@ -90,10 +90,10 @@ def build_scene_layout(
                     "shape",
                     {
                         "shape": "rectangle",
-                        "x": 60.0,
-                        "y": 120.0,
-                        "width": float(w - 120),
-                        "height": 190.0,
+                        "x": 40.0,
+                        "y": 86.0,
+                        "width": float(w - 80),
+                        "height": 180.0,
                         "fill": THEME["panel_bg"],
                         "stroke": THEME["p1_primary"],
                         "strokeWidth": 2.0,
@@ -104,8 +104,8 @@ def build_scene_layout(
                     "text",
                     {
                         "text": "LEXISIEGE ARENA — Choisissez un mode",
-                        "x": 90.0,
-                        "y": 150.0,
+                        "x": 64.0,
+                        "y": 114.0,
                         "color": THEME["combo"],
                     },
                 ),
@@ -114,8 +114,8 @@ def build_scene_layout(
                     "text",
                     {
                         "text": "Chat : !solo | !1v1 | !vocal (ou easy / medium / hard)",
-                        "x": 90.0,
-                        "y": 205.0,
+                        "x": 64.0,
+                        "y": 168.0,
                         "color": THEME["text_primary"],
                     },
                 ),
@@ -128,7 +128,7 @@ def build_scene_layout(
     ):
         boss_hp = int(snapshot.get("boss_hp", 0))
         boss_max = max(1, int(snapshot.get("boss_max_hp", 300)))
-        bar_w = float(w - 160)
+        bar_w = float(w - 120)
         ratio = boss_hp / boss_max
 
         if snapshot.get("mode") == "solo":
@@ -139,10 +139,10 @@ def build_scene_layout(
                         "shape",
                         {
                             "shape": "ellipse",
-                            "x": float(w / 2 - 42),
-                            "y": 92.0,
-                            "width": 84.0,
-                            "height": 84.0,
+                            "x": float(w / 2 - 32),
+                            "y": 70.0,
+                            "width": 64.0,
+                            "height": 64.0,
                             "fill": THEME["boss_primary"],
                             "stroke": THEME["text_primary"],
                             "strokeWidth": 3.0,
@@ -153,10 +153,10 @@ def build_scene_layout(
                         "shape",
                         {
                             "shape": "rectangle",
-                            "x": 80.0,
-                            "y": 192.0,
+                            "x": 60.0,
+                            "y": 144.0,
                             "width": bar_w,
-                            "height": 26.0,
+                            "height": 22.0,
                             "fill": "#0F172A",
                             "stroke": THEME["panel_border"],
                             "strokeWidth": 2.0,
@@ -167,10 +167,10 @@ def build_scene_layout(
                         "shape",
                         {
                             "shape": "rectangle",
-                            "x": 80.0,
-                            "y": 192.0,
+                            "x": 60.0,
+                            "y": 144.0,
                             "width": _bar_width(boss_hp, boss_max, bar_w),
-                            "height": 26.0,
+                            "height": 22.0,
                             "fill": hp_color(ratio),
                             "stroke": "transparent",
                             "strokeWidth": 0.0,
@@ -181,9 +181,9 @@ def build_scene_layout(
                         "text",
                         {
                             "text": f"BOSS : {boss_hp} / {boss_max} PV",
-                            "x": 90.0,
-                            "y": 226.0,
-                            "color": THEME["text_primary"],
+                            "x": 60.0,
+                            "y": 174.0,
+                            "color": "#0F172A",
                         },
                     ),
                 ]
@@ -199,10 +199,10 @@ def build_scene_layout(
                         "shape",
                         {
                             "shape": "rectangle",
-                            "x": 80.0,
-                            "y": 140.0,
+                            "x": 60.0,
+                            "y": 110.0,
                             "width": bar_w,
-                            "height": 30.0,
+                            "height": 26.0,
                             "fill": "#0F172A",
                             "stroke": THEME["panel_border"],
                             "strokeWidth": 2.0,
@@ -213,10 +213,10 @@ def build_scene_layout(
                         "shape",
                         {
                             "shape": "rectangle",
-                            "x": 80.0,
-                            "y": 140.0,
+                            "x": 60.0,
+                            "y": 110.0,
                             "width": _bar_width(words_ok, goal, bar_w),
-                            "height": 30.0,
+                            "height": 26.0,
                             "fill": THEME["hp_good"],
                             "stroke": "transparent",
                             "strokeWidth": 0.0,
@@ -227,9 +227,9 @@ def build_scene_layout(
                         "text",
                         {
                             "text": f"PROGRESSION ORALE : {words_ok}/{goal} mots | Clarté {avg_conf}%",
-                            "x": 80.0,
-                            "y": 182.0,
-                            "color": THEME["text_primary"],
+                            "x": 60.0,
+                            "y": 148.0,
+                            "color": "#0F172A",
                         },
                     ),
                 ]
@@ -242,6 +242,7 @@ def build_scene_layout(
         streak = int(p1.get("streak", 0))
         wpm = p1.get("wpm", 0.0)
         acc = p1.get("accuracy", 100.0)
+        card_y = float(max(206.0, h - 205.0))
 
         elements.extend(
             [
@@ -250,10 +251,10 @@ def build_scene_layout(
                     "shape",
                     {
                         "shape": "rectangle",
-                        "x": 80.0,
-                        "y": float(h - 270),
-                        "width": float(w - 160),
-                        "height": 96.0,
+                        "x": 60.0,
+                        "y": card_y,
+                        "width": float(w - 120),
+                        "height": 84.0,
                         "fill": THEME["panel_bg"],
                         "stroke": THEME["combo"] if combo > 1 else THEME["p1_primary"],
                         "strokeWidth": 3.0,
@@ -264,8 +265,8 @@ def build_scene_layout(
                     "text",
                     {
                         "text": f"MOT CIBLE : {word}",
-                        "x": 110.0,
-                        "y": float(h - 235),
+                        "x": 84.0,
+                        "y": card_y + 26.0,
                         "color": THEME["text_primary"],
                     },
                 ),
@@ -274,9 +275,9 @@ def build_scene_layout(
                     "text",
                     {
                         "text": f"COMBO x{combo} (série {streak})",
-                        "x": 80.0,
-                        "y": float(h - 150),
-                        "color": THEME["combo"],
+                        "x": 60.0,
+                        "y": card_y + 98.0,
+                        "color": "#B45309",
                     },
                 ),
                 SceneElementSpec(
@@ -284,9 +285,9 @@ def build_scene_layout(
                     "text",
                     {
                         "text": f"Joueur : {p1_hp}/{p1_max} PV | {wpm} WPM | Précision {acc}%",
-                        "x": 80.0,
-                        "y": float(h - 110),
-                        "color": THEME["text_muted"],
+                        "x": 60.0,
+                        "y": card_y + 130.0,
+                        "color": "#334155",
                     },
                 ),
             ]
@@ -294,12 +295,12 @@ def build_scene_layout(
         return elements
 
     # Mode 1vs1 (Bataille de Châteaux)
-    half_w = float((w - 120) / 2)
+    half_w = float((w - 80) / 2)
     p1_hp = int(p1.get("hp", 250))
     p1_max = max(1, int(p1.get("max_hp", 250)))
     p2_hp = int(p2.get("hp", 250))
     p2_max = max(1, int(p2.get("max_hp", 250)))
-    p2_x = float(w / 2 + 20)
+    p2_x = float(w / 2 + 12)
 
     elements.extend(
         [
@@ -308,10 +309,10 @@ def build_scene_layout(
                 "shape",
                 {
                     "shape": "rectangle",
-                    "x": 40.0,
-                    "y": 100.0,
+                    "x": 28.0,
+                    "y": 82.0,
                     "width": half_w,
-                    "height": 170.0,
+                    "height": 190.0,
                     "fill": THEME["panel_bg"],
                     "stroke": THEME["p1_primary"],
                     "strokeWidth": 3.0,
@@ -322,8 +323,8 @@ def build_scene_layout(
                 "text",
                 {
                     "text": f"CHÂTEAU J1 : {p1_hp}/{p1_max} PV (Bouclier {p1.get('shield', 0)})",
-                    "x": 56.0,
-                    "y": 118.0,
+                    "x": 40.0,
+                    "y": 98.0,
                     "color": THEME["p1_primary"],
                 },
             ),
@@ -332,9 +333,9 @@ def build_scene_layout(
                 "shape",
                 {
                     "shape": "rectangle",
-                    "x": 56.0,
-                    "y": 152.0,
-                    "width": half_w - 32.0,
+                    "x": 40.0,
+                    "y": 132.0,
+                    "width": half_w - 24.0,
                     "height": 22.0,
                     "fill": "#0F172A",
                     "stroke": THEME["panel_border"],
@@ -346,9 +347,9 @@ def build_scene_layout(
                 "shape",
                 {
                     "shape": "rectangle",
-                    "x": 56.0,
-                    "y": 152.0,
-                    "width": _bar_width(p1_hp, p1_max, half_w - 32.0),
+                    "x": 40.0,
+                    "y": 132.0,
+                    "width": _bar_width(p1_hp, p1_max, half_w - 24.0),
                     "height": 22.0,
                     "fill": hp_color(p1_hp / p1_max),
                     "stroke": "transparent",
@@ -360,8 +361,8 @@ def build_scene_layout(
                 "text",
                 {
                     "text": f"Mot J1 : {p1.get('target_word', '—')}",
-                    "x": 56.0,
-                    "y": 195.0,
+                    "x": 40.0,
+                    "y": 176.0,
                     "color": THEME["text_primary"],
                 },
             ),
@@ -370,8 +371,8 @@ def build_scene_layout(
                 "text",
                 {
                     "text": f"{p1.get('wpm', 0)} WPM | x{p1.get('combo', 1)}",
-                    "x": 56.0,
-                    "y": 230.0,
+                    "x": 40.0,
+                    "y": 214.0,
                     "color": THEME["text_muted"],
                 },
             ),
@@ -381,9 +382,9 @@ def build_scene_layout(
                 {
                     "shape": "rectangle",
                     "x": p2_x,
-                    "y": 100.0,
+                    "y": 82.0,
                     "width": half_w,
-                    "height": 170.0,
+                    "height": 190.0,
                     "fill": THEME["panel_bg"],
                     "stroke": THEME["p2_primary"],
                     "strokeWidth": 3.0,
@@ -394,8 +395,8 @@ def build_scene_layout(
                 "text",
                 {
                     "text": f"CHÂTEAU J2 : {p2_hp}/{p2_max} PV (Bouclier {p2.get('shield', 0)})",
-                    "x": p2_x + 16.0,
-                    "y": 118.0,
+                    "x": p2_x + 12.0,
+                    "y": 98.0,
                     "color": THEME["p2_primary"],
                 },
             ),
@@ -404,9 +405,9 @@ def build_scene_layout(
                 "shape",
                 {
                     "shape": "rectangle",
-                    "x": p2_x + 16.0,
-                    "y": 152.0,
-                    "width": half_w - 32.0,
+                    "x": p2_x + 12.0,
+                    "y": 132.0,
+                    "width": half_w - 24.0,
                     "height": 22.0,
                     "fill": "#0F172A",
                     "stroke": THEME["panel_border"],
@@ -418,9 +419,9 @@ def build_scene_layout(
                 "shape",
                 {
                     "shape": "rectangle",
-                    "x": p2_x + 16.0,
-                    "y": 152.0,
-                    "width": _bar_width(p2_hp, p2_max, half_w - 32.0),
+                    "x": p2_x + 12.0,
+                    "y": 132.0,
+                    "width": _bar_width(p2_hp, p2_max, half_w - 24.0),
                     "height": 22.0,
                     "fill": hp_color(p2_hp / p2_max),
                     "stroke": "transparent",
@@ -432,8 +433,8 @@ def build_scene_layout(
                 "text",
                 {
                     "text": f"Mot J2 : {p2.get('target_word', '—')}",
-                    "x": p2_x + 16.0,
-                    "y": 195.0,
+                    "x": p2_x + 12.0,
+                    "y": 176.0,
                     "color": THEME["text_primary"],
                 },
             ),
@@ -442,8 +443,8 @@ def build_scene_layout(
                 "text",
                 {
                     "text": f"{p2.get('wpm', 0)} WPM | x{p2.get('combo', 1)}",
-                    "x": p2_x + 16.0,
-                    "y": 230.0,
+                    "x": p2_x + 12.0,
+                    "y": 214.0,
                     "color": THEME["text_muted"],
                 },
             ),

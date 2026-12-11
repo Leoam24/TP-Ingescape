@@ -1,0 +1,234 @@
+{
+  "definition": {
+    "name": "Whiteboard",
+    "class": "Whiteboard",
+    "inputs": [
+      { "name": "title", "type": "STRING" },
+      { "name": "backgroundColor", "type": "STRING" },
+      { "name": "labelsVisible", "type": "BOOL" },
+      { "name": "chatMessage", "type": "STRING" },
+      { "name": "clear", "type": "IMPULSION" },
+      { "name": "ui_command", "type": "STRING" }
+    ],
+    "outputs": [
+      { "name": "windowWidth", "type": "INTEGER" },
+      { "name": "windowHeight", "type": "INTEGER" },
+      { "name": "whiteboardWidth", "type": "INTEGER" },
+      { "name": "whiteboardHeight", "type": "INTEGER" },
+      { "name": "lastChatMessage", "type": "STRING" },
+      { "name": "lastAction", "type": "STRING" },
+      { "name": "click", "type": "STRING" },
+      { "name": "ui_error", "type": "STRING" }
+    ],
+    "attributes": [],
+    "services": [
+      {
+        "name": "setTitle",
+        "arguments": [{ "name": "title", "type": "STRING" }],
+        "replies": []
+      },
+      {
+        "name": "setBackgroundColor",
+        "arguments": [{ "name": "color", "type": "STRING" }],
+        "replies": []
+      },
+      {
+        "name": "getWindowSize",
+        "replies": [
+          {
+            "name": "getWindowSizeResult",
+            "arguments": [
+              { "name": "width", "type": "INTEGER" },
+              { "name": "height", "type": "INTEGER" }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "getWhiteboardSize",
+        "replies": [
+          {
+            "name": "getWhiteboardSizeResult",
+            "arguments": [
+              { "name": "width", "type": "INTEGER" },
+              { "name": "height", "type": "INTEGER" }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "chat",
+        "arguments": [{ "name": "message", "type": "STRING" }],
+        "replies": []
+      },
+      {
+        "name": "chatAs",
+        "arguments": [
+          { "name": "name", "type": "STRING" },
+          { "name": "message", "type": "STRING" }
+        ],
+        "replies": []
+      },
+      {
+        "name": "snapshot",
+        "replies": [
+          {
+            "name": "snapshotResult",
+            "arguments": [{ "name": "base64Png", "type": "DATA" }]
+          }
+        ]
+      },
+      { "name": "clear", "replies": [] },
+      { "name": "showLabels", "replies": [] },
+      { "name": "hideLabels", "replies": [] },
+      {
+        "name": "addShape",
+        "arguments": [
+          { "name": "type", "type": "STRING" },
+          { "name": "x", "type": "DOUBLE" },
+          { "name": "y", "type": "DOUBLE" },
+          { "name": "width", "type": "DOUBLE" },
+          { "name": "height", "type": "DOUBLE" },
+          { "name": "fill", "type": "STRING" },
+          { "name": "stroke", "type": "STRING" },
+          { "name": "strokeWidth", "type": "DOUBLE" }
+        ],
+        "replies": [
+          {
+            "name": "elementCreated",
+            "arguments": [{ "name": "elementId", "type": "INTEGER" }]
+          }
+        ]
+      },
+      {
+        "name": "addText",
+        "arguments": [
+          { "name": "text", "type": "STRING" },
+          { "name": "x", "type": "DOUBLE" },
+          { "name": "y", "type": "DOUBLE" },
+          { "name": "color", "type": "STRING" }
+        ],
+        "replies": [
+          {
+            "name": "elementCreated",
+            "arguments": [{ "name": "elementId", "type": "INTEGER" }]
+          }
+        ]
+      },
+      {
+        "name": "addImage",
+        "arguments": [
+          { "name": "base64", "type": "DATA" },
+          { "name": "x", "type": "DOUBLE" },
+          { "name": "y", "type": "DOUBLE" },
+          { "name": "width", "type": "DOUBLE" },
+          { "name": "height", "type": "DOUBLE" }
+        ],
+        "replies": [
+          {
+            "name": "elementCreated",
+            "arguments": [{ "name": "elementId", "type": "INTEGER" }]
+          }
+        ]
+      },
+      {
+        "name": "addImageFromUrl",
+        "arguments": [
+          { "name": "url", "type": "STRING" },
+          { "name": "x", "type": "DOUBLE" },
+          { "name": "y", "type": "DOUBLE" }
+        ],
+        "replies": [
+          {
+            "name": "elementCreated",
+            "arguments": [{ "name": "elementId", "type": "INTEGER" }]
+          }
+        ]
+      },
+      {
+        "name": "remove",
+        "arguments": [{ "name": "elementId", "type": "INTEGER" }],
+        "replies": [
+          {
+            "name": "actionResult",
+            "arguments": [{ "name": "succeeded", "type": "BOOL" }]
+          }
+        ]
+      },
+      {
+        "name": "translate",
+        "arguments": [
+          { "name": "elementId", "type": "INTEGER" },
+          { "name": "dx", "type": "DOUBLE" },
+          { "name": "dy", "type": "DOUBLE" }
+        ],
+        "replies": [
+          {
+            "name": "actionResult",
+            "arguments": [{ "name": "succeeded", "type": "BOOL" }]
+          }
+        ]
+      },
+      {
+        "name": "moveTo",
+        "arguments": [
+          { "name": "elementId", "type": "INTEGER" },
+          { "name": "x", "type": "DOUBLE" },
+          { "name": "y", "type": "DOUBLE" }
+        ],
+        "replies": [
+          {
+            "name": "actionResult",
+            "arguments": [{ "name": "succeeded", "type": "BOOL" }]
+          }
+        ]
+      },
+      {
+        "name": "setStringProperty",
+        "arguments": [
+          { "name": "elementId", "type": "INTEGER" },
+          { "name": "property", "type": "STRING" },
+          { "name": "value", "type": "STRING" }
+        ],
+        "replies": [
+          {
+            "name": "actionResult",
+            "arguments": [{ "name": "succeeded", "type": "BOOL" }]
+          }
+        ]
+      },
+      {
+        "name": "setDoubleProperty",
+        "arguments": [
+          { "name": "elementId", "type": "INTEGER" },
+          { "name": "property", "type": "STRING" },
+          { "name": "value", "type": "DOUBLE" }
+        ],
+        "replies": [
+          {
+            "name": "actionResult",
+            "arguments": [{ "name": "succeeded", "type": "BOOL" }]
+          }
+        ]
+      },
+      {
+        "name": "getElementIds",
+        "replies": [
+          {
+            "name": "elementIds",
+            "arguments": [{ "name": "jsonArray", "type": "STRING" }]
+          }
+        ]
+      },
+      {
+        "name": "getElements",
+        "replies": [
+          {
+            "name": "elements",
+            "arguments": [{ "name": "jsonArray", "type": "STRING" }]
+          }
+        ]
+      }
+    ]
+  }
+}
