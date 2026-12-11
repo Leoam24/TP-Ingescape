@@ -1,0 +1,39 @@
+{
+  "definition": {
+    "name": "WordBank",
+    "package": "lexisiege::data",
+    "class": "WordBank",
+    "version": "1.0.0",
+    "description": "Dictionnaire et generateur de mots adaptatifs sans repetition",
+    "inputs": [
+      { "name": "difficulty", "type": "STRING", "value": "medium" },
+      { "name": "next_word_trigger", "type": "IMPULSION" }
+    ],
+    "outputs": [
+      { "name": "next_word", "type": "STRING", "value": "" },
+      { "name": "word_weight", "type": "INTEGER", "value": 1 }
+    ],
+    "attributes": [
+      { "name": "language", "type": "STRING", "value": "fr" }
+    ],
+    "services": [
+      {
+        "name": "request_word",
+        "arguments": [
+          { "name": "player_id", "type": "STRING" },
+          { "name": "difficulty", "type": "STRING" }
+        ],
+        "replies": [
+          {
+            "name": "word_assigned",
+            "arguments": [
+              { "name": "player_id", "type": "STRING" },
+              { "name": "word", "type": "STRING" },
+              { "name": "weight", "type": "INTEGER" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

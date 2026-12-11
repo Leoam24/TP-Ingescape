@@ -1,0 +1,4 @@
+ingescape>=4.0.0
+# Optionnel — uniquement requis pour la reconnaissance vocale réelle (Mode Vocal) :
+# SpeechRecognition>=3.10.0
+# PyAudio>=0.2.14

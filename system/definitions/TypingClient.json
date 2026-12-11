@@ -1,0 +1,22 @@
+{
+  "definition": {
+    "name": "TypingClient",
+    "package": "lexisiege::input",
+    "class": "TypingClient",
+    "version": "1.0.0",
+    "description": "Agent de capture clavier joueur (P1 / P2)",
+    "inputs": [
+      { "name": "target_word", "type": "STRING", "value": "" },
+      { "name": "game_state", "type": "STRING", "value": "IDLE" }
+    ],
+    "outputs": [
+      { "name": "typed_word", "type": "STRING", "value": "" },
+      { "name": "keystroke_error", "type": "IMPULSION" }
+    ],
+    "attributes": [
+      { "name": "player_id", "type": "STRING", "value": "P1" },
+      { "name": "player_name", "type": "STRING", "value": "Joueur 1" }
+    ],
+    "services": []
+  }
+}

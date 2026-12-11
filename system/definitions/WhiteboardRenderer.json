@@ -1,0 +1,24 @@
+{
+  "definition": {
+    "name": "WhiteboardRenderer",
+    "package": "lexisiege::ui",
+    "class": "WhiteboardRenderer",
+    "version": "1.0.0",
+    "description": "Moteur de rendu graphique incremental pour Whiteboard Ingescape",
+    "inputs": [
+      { "name": "hud_snapshot_json", "type": "STRING", "value": "{}" },
+      { "name": "wb_width", "type": "INTEGER", "value": 800 },
+      { "name": "wb_height", "type": "INTEGER", "value": 600 },
+      { "name": "wb_last_action", "type": "STRING", "value": "" },
+      { "name": "wb_ui_error", "type": "STRING", "value": "" }
+    ],
+    "outputs": [
+      { "name": "render_status", "type": "STRING", "value": "READY" }
+    ],
+    "attributes": [],
+    "services": [
+      { "name": "force_redraw", "arguments": [] },
+      { "name": "capture_victory_snapshot", "arguments": [] }
+    ]
+  }
+}

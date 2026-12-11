@@ -1,0 +1,53 @@
+{
+  "definition": {
+    "name": "GameEngine",
+    "package": "lexisiege::core",
+    "class": "GameEngine",
+    "version": "1.0.0",
+    "description": "Orchestrateur central des modes Solo Boss, 1vs1 Chateaux et Vocal",
+    "inputs": [
+      { "name": "mode_command", "type": "STRING", "value": "" },
+      { "name": "p1_word_attempt", "type": "STRING", "value": "" },
+      { "name": "p2_word_attempt", "type": "STRING", "value": "" },
+      { "name": "vocal_word_recognized", "type": "STRING", "value": "" },
+      { "name": "chat_feedback", "type": "STRING", "value": "" }
+    ],
+    "outputs": [
+      { "name": "game_state", "type": "STRING", "value": "IDLE" },
+      { "name": "current_word_p1", "type": "STRING", "value": "" },
+      { "name": "current_word_p2", "type": "STRING", "value": "" },
+      { "name": "hud_snapshot_json", "type": "STRING", "value": "{}" },
+      { "name": "wb_title", "type": "STRING", "value": "LexiSiege Arena" },
+      { "name": "wb_bg_color", "type": "STRING", "value": "#111827" },
+      { "name": "wb_chat_msg", "type": "STRING", "value": "" },
+      { "name": "wb_clear", "type": "IMPULSION" },
+      { "name": "wb_labels_visible", "type": "BOOL", "value": false }
+    ],
+    "attributes": [
+      { "name": "difficulty", "type": "STRING", "value": "medium" },
+      { "name": "combo_threshold", "type": "INTEGER", "value": 5 },
+      { "name": "base_damage", "type": "INTEGER", "value": 15 }
+    ],
+    "services": [
+      {
+        "name": "start_game",
+        "arguments": [
+          { "name": "mode", "type": "STRING" },
+          { "name": "difficulty", "type": "STRING" }
+        ]
+      },
+      {
+        "name": "stop_game",
+        "arguments": []
+      },
+      {
+        "name": "submit_word",
+        "arguments": [
+          { "name": "player_id", "type": "STRING" },
+          { "name": "typed_word", "type": "STRING" },
+          { "name": "elapsed_ms", "type": "INTEGER" }
+        ]
+      }
+    ]
+  }
+}

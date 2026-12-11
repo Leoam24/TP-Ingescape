@@ -1,0 +1,46 @@
+{
+  "system": {
+    "name": "LexiSiege",
+    "version": "1.0.0",
+    "description": "Jeu d'adresse et de rapidite (Solo Boss, 1vs1 Chateaux, Mode Vocal) sur Ingescape Circle v4 et Whiteboard",
+    "agents": [
+      { "name": "Whiteboard", "className": "Whiteboard", "provided": true },
+      { "name": "GameEngine", "className": "GameEngine", "definition": "definitions/GameEngine.json" },
+      { "name": "WordBank", "className": "WordBank", "definition": "definitions/WordBank.json" },
+      { "name": "Player1", "className": "TypingClient", "definition": "definitions/TypingClient.json" },
+      { "name": "Player2", "className": "TypingClient", "definition": "definitions/TypingClient.json" },
+      { "name": "WhiteboardRenderer", "className": "WhiteboardRenderer", "definition": "definitions/WhiteboardRenderer.json" },
+      { "name": "VoiceRecognizer", "className": "VoiceRecognizer", "definition": "definitions/VoiceRecognizer.json", "optional": true }
+    ],
+    "mappings": [
+      { "from": "GameEngine.wb_title", "to": "Whiteboard.title" },
+      { "from": "GameEngine.wb_bg_color", "to": "Whiteboard.backgroundColor" },
+      { "from": "GameEngine.wb_chat_msg", "to": "Whiteboard.chatMessage" },
+      { "from": "GameEngine.wb_clear", "to": "Whiteboard.clear" },
+      { "from": "GameEngine.wb_labels_visible", "to": "Whiteboard.labelsVisible" },
+      { "from": "Whiteboard.lastChatMessage", "to": "GameEngine.chat_feedback" },
+
+      { "from": "GameEngine.hud_snapshot_json", "to": "WhiteboardRenderer.hud_snapshot_json" },
+      { "from": "Whiteboard.whiteboardWidth", "to": "WhiteboardRenderer.wb_width" },
+      { "from": "Whiteboard.whiteboardHeight", "to": "WhiteboardRenderer.wb_height" },
+      { "from": "Whiteboard.lastAction", "to": "WhiteboardRenderer.wb_last_action" },
+      { "from": "Whiteboard.ui_error", "to": "WhiteboardRenderer.wb_ui_error" },
+
+      { "from": "GameEngine.current_word_p1", "to": "Player1.target_word" },
+      { "from": "GameEngine.game_state", "to": "Player1.game_state" },
+      { "from": "Player1.typed_word", "to": "GameEngine.p1_word_attempt" },
+
+      { "from": "GameEngine.current_word_p2", "to": "Player2.target_word" },
+      { "from": "GameEngine.game_state", "to": "Player2.game_state" },
+      { "from": "Player2.typed_word", "to": "GameEngine.p2_word_attempt" },
+
+      { "from": "GameEngine.current_word_p1", "to": "VoiceRecognizer.target_word" },
+      { "from": "GameEngine.game_state", "to": "VoiceRecognizer.game_state" },
+      { "from": "VoiceRecognizer.recognized_word", "to": "GameEngine.vocal_word_recognized" }
+    ],
+    "services": [
+      { "caller": "GameEngine", "callee": "WordBank", "service": "request_word", "reply": "word_assigned" },
+      { "caller": "WhiteboardRenderer", "callee": "Whiteboard", "services": ["setTitle", "setBackgroundColor", "getWhiteboardSize", "clear", "hideLabels", "chatAs", "addShape", "addText", "moveTo", "setStringProperty", "setDoubleProperty", "remove", "snapshot"] }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+# V&V Script — Intégration Whiteboard & Mode Vocal (mock)
+# Couvre : REQ-FUNC-05, REQ-WB-01, REQ-WB-02, REQ-WB-03, REQ-WB-04, REQ-SYS-03
+
+sleep 500
+assert agent entered Whiteboard
+assert agent entered GameEngine
+assert agent entered WhiteboardRenderer
+
+# Vérification du pilotage des inputs Whiteboard depuis GameEngine
+GameEngine.mode_command = "vocal easy"
+assert GameEngine.game_state == "VOCAL_TRAINING"
+assert WhiteboardRenderer.render_status == "READY"
+sleep 300
+
+# Vérification du pilotage chat Whiteboard (entrée inconnue ignorée proprement)
+Whiteboard.chatMessage = "!commande_inconnue"
+sleep 200
+assert GameEngine.game_state == "VOCAL_TRAINING"
+
+# Arrêt via commande chat Whiteboard
+Whiteboard.chatMessage = "!stop"
+sleep 200
+assert GameEngine.game_state == "IDLE"

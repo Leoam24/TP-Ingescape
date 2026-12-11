@@ -1,0 +1,23 @@
+{
+  "definition": {
+    "name": "VoiceRecognizer",
+    "package": "lexisiege::audio",
+    "class": "VoiceRecognizer",
+    "version": "1.0.0",
+    "description": "Agent optionnel de reconnaissance vocale pour le Mode Vocal",
+    "inputs": [
+      { "name": "target_word", "type": "STRING", "value": "" },
+      { "name": "game_state", "type": "STRING", "value": "IDLE" }
+    ],
+    "outputs": [
+      { "name": "recognized_word", "type": "STRING", "value": "" },
+      { "name": "speech_confidence", "type": "DOUBLE", "value": 0.0 },
+      { "name": "speech_latency_ms", "type": "INTEGER", "value": 0 }
+    ],
+    "attributes": [
+      { "name": "language", "type": "STRING", "value": "fr-FR" },
+      { "name": "mock_mode", "type": "BOOL", "value": false }
+    ],
+    "services": []
+  }
+}

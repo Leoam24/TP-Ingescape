@@ -1,0 +1,25 @@
+# V&V Script — Mode Solo (Combat de Boss)
+# Couvre : REQ-FUNC-01, REQ-FUNC-02, REQ-FUNC-03, REQ-SYS-01, REQ-SYS-02
+
+sleep 500
+assert agent entered GameEngine
+assert agent entered WordBank
+assert agent entered WhiteboardRenderer
+assert agent entered Whiteboard
+
+# Démarrage en mode Solo via l'input mode_command
+GameEngine.mode_command = "solo easy"
+assert GameEngine.game_state == "SOLO_BOSS"
+sleep 300
+
+# Vérification de l'attribution d'un mot cible non vide
+assert GameEngine.current_word_p1 != ""
+
+# Test de résilience : une soumission erronée ne plante pas le moteur et réinitialise le combo
+GameEngine.p1_word_attempt = "mot_errone_test|900"
+sleep 200
+assert GameEngine.game_state == "SOLO_BOSS"
+
+# Arrêt propre
+GameEngine.mode_command = "stop"
+assert GameEngine.game_state == "IDLE"
