@@ -43,7 +43,7 @@ def resolve_network_device(preferred: Optional[str] = None) -> Optional[str]:
     devices = igs.net_devices_list() or []
     for dev in devices:
         low = dev.lower()
-        if "loopback" not in low and low != "lo":
+        if "loopback" not in low and low not in ("lo", "lo0"):
             return dev
     return devices[0] if devices else None
 

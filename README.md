@@ -110,6 +110,16 @@ TP-Ingescape/
 - **Ingescape Circle v4** = l'**outil de supervision, d'architecture et de test** :
   - À la connexion sur la même interface/port (`5670`), Circle v4 découvre automatiquement tous les agents actifs de `LexiSiege.exe` et `Whiteboard.exe`, affiche les flux de données en direct, permet d'importer les définitions [`system/definitions/*.json`](system/definitions/GameEngine.json) et de sauvegarder le `.igssystem` complet du système pour le rendu de TP.
 
+### Option A bis — Application macOS (`LexiSiege.app`)
+
+1. Double-cliquez directement sur [`LexiSiege.app`](LexiSiege.app) (ou lancez `open LexiSiege.app` dans le terminal).
+2. L'application embarque les 6 agents Ingescape v4 (`GameEngine`, `WordBank`, `WhiteboardRenderer`, `Player1`, `Player2`, `VoiceRecognizer`), un **aperçu Arène intégré** (jouable immédiatement même sans `Whiteboard.app`), la saisie clavier/vocale et un bouton **Circle v4** pour ouvrir `Ingescape Circle v4`.
+3. Si un agent `Whiteboard` Ingescape est actif sur le réseau, il est détecté et piloté automatiquement.
+4. Pour regénérer le bundle `.app` :
+   ```bash
+   ./scripts/build_macos.sh
+   ```
+
 ### Option B — Version Python multiplateforme
 
 #### Prérequis

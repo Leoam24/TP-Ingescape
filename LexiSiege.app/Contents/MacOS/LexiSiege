@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MACOS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$MACOS_DIR/../../.." && pwd)"
+LOG_FILE="/tmp/lexisiege_macos.log"
+
+cd "$ROOT_DIR"
+
+PYTHON_BIN=""
+if [[ -x "$ROOT_DIR/.venv/bin/python" ]]; then
+  PYTHON_BIN="$ROOT_DIR/.venv/bin/python"
+elif [[ -x "/usr/local/bin/python3.12" ]]; then
+  PYTHON_BIN="/usr/local/bin/python3.12"
+else
+  PYTHON_BIN="$(command -v python3 || true)"
+fi
+
+if [[ -z "$PYTHON_BIN" ]]; then
+  osascript -e 'display alert "LexiSiege" message "Python 3 est introuvable. Installez Python 3.12 puis lancez ./scripts/build_macos.sh." as critical' >/dev/null 2>&1 || true
+  exit 1
+fi
+
+export PYTHONPATH="$ROOT_DIR${PYTHONPATH:+:$PYTHONPATH}"
+
+if ! "$PYTHON_BIN" -c "import ingescape, tkinter" >/dev/null 2>&1; then
+  osascript -e 'display alert "LexiSiege" message "Dépendances manquantes (ingescape ou tkinter). Exécutez dans le terminal : .venv/bin/pip install -r requirements.txt" as critical' >/dev/null 2>&1 || true
+  exit 1
+fi
+
+exec "$PYTHON_BIN" -m src.mac_app.app "$@" 2>>"$LOG_FILE"
